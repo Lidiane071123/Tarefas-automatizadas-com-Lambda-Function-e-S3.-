@@ -1,0 +1,76 @@
+🧠 Conceitos Fundamentais
+🔹 AWS Lambda
+
+Serviço serverless que executa código sob demanda, sem precisar gerenciar servidores.
+
+Pode ser acionado por eventos de outros serviços (como uploads no S3, filas SQS, eventos do CloudWatch, etc.).
+
+Linguagens suportadas: Python, Node.js, Java, Go, C#, Ruby, entre outras.
+
+Tempo de execução limitado: até 15 minutos por invocação.
+
+🔹 Amazon S3 (Simple Storage Service)
+
+Serviço de armazenamento de objetos altamente escalável e durável.
+
+Usado para armazenar arquivos, logs, backups, imagens, dados de aplicações, etc.
+
+Eventos do S3 podem acionar funções Lambda (ex.: quando um novo arquivo é enviado ou excluído).
+
+⚙️ Automatizações Comuns com Lambda + S3
+
+Processamento automático de arquivos
+
+Exemplo: Quando um arquivo CSV é enviado para um bucket S3, uma função Lambda é acionada para processar e armazenar os dados no DynamoDB ou Redshift.
+
+Redimensionamento ou compressão de imagens
+
+Upload de uma imagem → evento no S3 → Lambda redimensiona e salva em outro bucket (ex.: thumbnails).
+
+Geração de relatórios
+
+Lambda pode ser agendada via CloudWatch Events para ler dados de S3 e gerar relatórios periódicos.
+
+Movimentação e limpeza de dados
+
+Lambda pode mover arquivos antigos entre buckets ou excluir arquivos após determinado tempo (com base em regras personalizadas).
+
+Integração com pipelines CI/CD
+
+Lambda pode ser usada para acionar etapas de build, deploy ou validação automática quando novos artefatos são enviados para o S3.
+
+🧩 Componentes Envolvidos
+
+Trigger (gatilho): Evento do S3 (ex.: s3:ObjectCreated:*) que invoca a Lambda.
+
+Função Lambda: Código executado automaticamente.
+
+Permissões IAM:
+
+A Lambda precisa de permissões para ler/escrever no bucket S3.
+
+O S3 precisa de permissão para invocar a Lambda.
+
+Logs: Monitorados pelo CloudWatch Logs.
+
+💡 Boas Práticas
+
+Evite funções monolíticas: mantenha cada Lambda com uma responsabilidade clara.
+
+Use variáveis de ambiente para parâmetros (ex.: nomes de buckets).
+
+Implemente tratamento de erros e reprocessamento.
+
+Controle de versões: use o AWS SAM ou Terraform para versionar e implantar as funções.
+
+Monitore o desempenho e os custos usando o CloudWatch Metrics.
+
+🧰 Ferramentas Úteis
+
+AWS SAM (Serverless Application Model): facilita o desenvolvimento, empacotamento e deploy de funções Lambda.
+
+AWS CLI: permite testar e implantar funções rapidamente.
+
+LocalStack: simula Lambda e S3 localmente para testes.
+
+Terraform: automatiza a criação da infraestrutura (Lambda, S3, permissões IAM).
